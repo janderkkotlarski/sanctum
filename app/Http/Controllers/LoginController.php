@@ -2,27 +2,31 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 
 class LoginController extends Controller
 {
-    public function authenticate(Request $request): RedirectResponse
+    // The designated response types necessitated by the different output types
+    public function authenticate(Request $request): RedirectResponse | JsonResponse
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
             'password' => ['required'],
         ]);
- 
+
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
  
-            return redirect()->intended(route('/'));
+            // This necessitates RedirectResponse or else it will not be understood
+            return redirect()->intended(route('/authenticate'));
         }
- 
-        return back()->withErrors([
+
+        // This necessitates JsonResponse or else it will not be understood
+        return response()->json([
             'email' => 'The provided credentials do not match our records.',
-        ])->onlyInput('email');
+        ]);
     }
 }

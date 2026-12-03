@@ -11,6 +11,8 @@ Route::get('/users', [UserController::class, 'index']);
 // Route::post('/signin', [UserController::class, 'login']);
 Route::post('/signin', [LoginController::class, 'authenticate']);
 
+Route::post('/phpin', [LoginController::class, 'authenticate'])->name('authenticate');
+
 Route::get('/user', function (Request $request) {
     return $request->user();
 })->middleware('auth:sanctum');
