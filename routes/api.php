@@ -9,9 +9,7 @@ Route::get('/users', [UserController::class, 'index']);
 
 // The names need to match exactly, the first one with 
 // Route::post('/signin', [UserController::class, 'login']);
-Route::post('/signin', [LoginController::class, 'authenticate']);
-
-Route::post('/phpin', [LoginController::class, 'authenticate'])->name('authenticate');
+Route::post('/signin', [LoginController::class, 'authenticate'])->middleware(['web']);
 
 Route::get('/user', function (Request $request) {
     return $request->user();

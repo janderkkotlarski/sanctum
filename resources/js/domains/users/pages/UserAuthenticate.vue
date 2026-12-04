@@ -33,6 +33,22 @@ const axiosTester = async() => {
     tested.value = tester;
 }
 
+const logger = ref();
+
+const logged = ref()
+
+const loggerTester = async() => {
+    await getRequest(`/user`);
+
+
+}
+
+// const loggedTester = () => {
+//     loggerTester();
+
+//     logged.value = 
+// }
+
 </script>
 
 <template>
@@ -69,4 +85,13 @@ const axiosTester = async() => {
     <br />
 
     Tested axios: {{ tested }}
+
+    <br />
+    <br />
+
+    <button @click="loggerTester">Ingelogd?</button>
+
+    <br />
+
+    Gebruiker: {{ logger }}
 </template>

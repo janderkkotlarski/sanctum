@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Auth;
 class LoginController extends Controller
 {
     // The designated response types necessitated by the different output types
-    public function authenticate(Request $request): RedirectResponse | JsonResponse
+    public function authenticate(Request $request): JsonResponse
     {
         $credentials = $request->validate([
             'email' => ['required', 'email'],
@@ -21,12 +21,15 @@ class LoginController extends Controller
             $request->session()->regenerate();
  
             // This necessitates RedirectResponse or else it will not be understood
-            return redirect()->intended(route('/authenticate'));
-        }
+            // return redirect()->route('users.home');
 
-        // This necessitates JsonResponse or else it will not be understood
-        return response()->json([
-            'email' => 'The provided credentials do not match our records.',
-        ]);
+            return response()->json(['works']);
+
+        } else {
+            // This necessitates JsonResponse or else it will not be understood
+            return response()->json([
+                'email' => 'The provided credentials do not match our records.',
+            ]);
+        }
     }
 }
