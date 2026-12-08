@@ -5,7 +5,7 @@ import { getRequest, postRequest } from '../../../services/http';
 
 const user = ref();
 
-const failed = ref(0);
+const failed = ref();
 
 const submitData = ref(
     { email: "", password: "" }
@@ -15,39 +15,19 @@ const handleSubmit = async () => {
     // the first relative address needs to match the first name in the corresponding route
     const { data } = await postRequest(`/signin`, submitData.value);
     if (!data) {
-        failed.value = 10;
+        failed.value = "Neen";
         return;
     }
 
-    failed.value = -10;
+    failed.value = "Ja";
     user.value = data;
-}
-
-const tested = ref();
-
-const axiosTester = async() => {
-    const tester = await axios.get('hello');
-
-    console.log(tester);
-
-    tested.value = tester;
 }
 
 const logger = ref();
 
-const logged = ref()
-
 const loggerTester = async() => {
-    await getRequest(`/user`);
-
-
+    logger.value = await getRequest(`/user`);
 }
-
-// const loggedTester = () => {
-//     loggerTester();
-
-//     logged.value = 
-// }
 
 </script>
 
@@ -68,19 +48,11 @@ const loggerTester = async() => {
 
     <br />
 
-    SubmitData: {{ submitData }}
-
-    <br />
-
     User type: {{ typeof user }} || login data: {{ user }}
 
     <br />
 
-    Failed: {{ failed }}
-
-    <br />
-
-    <button @click="axiosTester">Test Axios</button>
+    Lukt het door sturen van inloggegevens? {{ failed }}
 
     <br />
 
