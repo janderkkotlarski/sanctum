@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { ref } from 'vue';
-import axios from 'axios';
 import { getRequest, postRequest } from '../../../services/http';
 
 const user = ref();
@@ -51,19 +50,14 @@ const loggerTester = async() => {
     User type: {{ typeof user }} || login data: {{ user }}
 
     <br />
+    <br />
 
     Lukt het door sturen van inloggegevens? {{ failed }}
 
     <br />
+    <br />    
 
-    Tested axios: {{ tested }}
+    <button @click="loggerTester">Gebruiker: </button>
 
-    <br />
-    <br />
-
-    <button @click="loggerTester">Ingelogd?</button>
-
-    <br />
-
-    Gebruiker: {{ logger }}
+    <div v-if="logger">{{ logger.data }}</div>
 </template>

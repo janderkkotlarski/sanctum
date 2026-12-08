@@ -18,9 +18,11 @@ getUsers();
 <template>
     <br />
 
-    Testpagina om te testen of de gebruikers en hun data echt opgehaald kunnen worden.
+    <h3>Testpagina om te testen of de gebruikers en hun data echt opgehaald kunnen worden.</h3>
     
     <br />
 
-    <h1>{{ users }}</h1>
+    <div v-for="user in users" :key="user.id">{{ user }}</div>
+
+    
 </template>
