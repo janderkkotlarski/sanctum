@@ -22,6 +22,7 @@ class LoginController extends Controller
             // This necessitates RedirectResponse or else it will not be understood
             // return redirect()->route('users.home');
 
+            // Just JsonResponse here
             return response()->json(['works']);
 
         } else {
